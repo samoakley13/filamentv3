@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Filament\Resources;
-
+use App\Enums\Region;
 use App\Filament\Resources\ConferenceResource\Pages;
 use App\Filament\Resources\ConferenceResource\RelationManagers;
 use App\Models\Conference;
@@ -36,9 +36,7 @@ class ConferenceResource extends Resource
                 Forms\Components\TextInput::make('status')
                     ->required()
                     ->maxLength(255),
-                Forms\Components\TextInput::make('region')
-                    ->required()
-                    ->maxLength(255),
+                Forms\Components\Select::make(name: 'region')->enum(enum: Region::class)->options(options: Region::class),
                 Forms\Components\Select::make('venue_id')
                     ->relationship('venue', 'name')
                     ->required(),
