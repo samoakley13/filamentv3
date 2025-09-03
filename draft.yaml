@@ -1,0 +1,37 @@
+models:
+  Conference:
+    name: string
+    description: string
+    start_date: datetime
+    end_date: datetime
+    status: string
+    region: string
+    venue_id: unsignedInteger
+    relationships:
+      belongsTo: venue
+
+  Venue:
+    name: string
+    city: string
+    country: string
+    postal_code: string
+    relationships:
+      hasMany: conferences
+  
+  Speaker:
+    name: string
+    email: string
+    bio: text
+    twitter: string
+    relationships:
+      belongsToMany: conferences
+
+  Talk:
+    title: string
+    abstract: string
+    speaker_id: unsignedInteger
+    relationships:
+      belongsTo: speaker
+      belongsToMany: conferences
+controllers:
+  # ...
